@@ -1,0 +1,99 @@
+# ===== Claude Code / AI assistants =====
+.claude/
+.claude*/
+CLAUDE.md
+.cursor/
+.aider*
+.continue/
+.codeium/
+.copilot/
+
+# ===== Editors / IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.history/
+*.code-workspace
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ===== Virtual envs =====
+.venv/
+venv/
+env/
+ENV/
+
+# ===== Node =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+
+# ===== Secrets / env =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# ===== Logs / temp =====
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ===== Project-specific: do NOT publish raw evidence =====
+# Original encrypted samples and victim-derived artefacts must never be committed.
+*.sorry
+header_2057.bin
+header_*.bin
+blog_post.md
+blog_post*.md
+
+# Outputs of scripts/server_collection.sh (would contain victim PII)
+sorry_ir_*/
+sorry_ir_*.tar.gz
+sorry_ir_*.tar.gz.sha256
+
+# Sibling _forensics/ dir if someone re-inits one level up by accident
+_forensics/
+
+# ===== Archives that often slip in =====
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar

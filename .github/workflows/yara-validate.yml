@@ -1,0 +1,26 @@
+name: yara-validate
+
+on:
+  push:
+    paths:
+      - 'yara/**'
+      - '.github/workflows/yara-validate.yml'
+  pull_request:
+    paths:
+      - 'yara/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install YARA
+        run: sudo apt-get update && sudo apt-get install -y yara
+
+      - name: Validate rule syntax
+        run: |
+          for f in yara/*.yar; do
+            echo "Validating $f"
+            yara "$f" /dev/null
+          done

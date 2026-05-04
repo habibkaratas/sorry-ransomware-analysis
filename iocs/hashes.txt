@@ -1,0 +1,21 @@
+# Sorry Ransomware — campaign-wide and victim-anonymized hashes
+# ------------------------------------------------------------------
+# Format:  SHA256<tab>type<tab>notes
+# ------------------------------------------------------------------
+# Anonymized: per-victim file hashes are NOT included; only campaign-stable
+# artefacts and the structural prefix hash from one observed victim (kept
+# for clustering files belonging to the same victim).
+
+# === Encrypted-file structural artefact ===
+# Fixed 2057-byte (0x809) header SHA-256 from one observed victim.
+# This value differs per victim but is BYTE-IDENTICAL across every file
+# from the same victim. Useful to cluster a single victim's encrypted
+# files together when triaging large datasets.
+ff74a881b3ed5e1b57afaee2f47ef8c69fc296f64f72aec4ae818d9a8e8fa544	victim-prefix	2057-byte fixed prefix from one observed victim
+
+# === Pending ===
+# Encryptor binary SHA-256: NOT YET PUBLISHED.
+# Submit ELF samples found under /tmp /var/tmp /dev/shm to:
+#   - https://bazaar.abuse.ch/  (tag with "sorry")
+#   - https://www.virustotal.com/
+# and open a PR adding the hash here.

@@ -1,0 +1,28 @@
+# Sorry Ransomware — encrypted-file structural signatures
+# -----------------------------------------------------------------
+# These signatures are stable across the whole campaign (same Go encryptor
+# build). Use them to detect encrypted files at rest, regardless of victim.
+
+EXTENSION	.sorry  (appended to original filename; original extension preserved)
+
+# === 16-byte file magic at offset 0 ===
+MAGIC_OFFSET	0x000
+MAGIC_HEX	99 00 00 08 00 21 CA 68 0C BD 7F 19 DB AD 74 DF
+
+# === Fixed RSA-wrapped key blob ===
+FIXED_PREFIX_BYTES	2057  (0x809)
+FIXED_PREFIX_NOTES	Identical across every file from the same victim. Differs between victims. Contains RSA-2048 wrapped per-victim master key + binary metadata.
+
+# === Marker at end of fixed prefix (last 9 bytes before ciphertext starts) ===
+HEADER_TAIL_OFFSET	0x800
+HEADER_TAIL_HEX	F4 0B 00 B4 27 00 00 01 00
+HEADER_TAIL_NOTES	The trailing u32 LE = 0x00010000 (65536) = 64KB intermittent-encryption chunk size
+
+# === Ciphertext region ===
+CIPHERTEXT_START_OFFSET	0x809
+CIPHERTEXT_BLOCK_ALIGN	NOT 16-aligned (mod16 in {2, 4, 8, 13} across observed samples) -> stream cipher
+CIPHER	ChaCha20 (per-file unique nonce, confirmed by public reporting and verified via pairwise XOR test)
+CIPHERTEXT_ENTROPY	~7.95 bits/byte
+
+# === File trailer ===
+FOOTER_LAST_4_BYTES	00 00 00 00

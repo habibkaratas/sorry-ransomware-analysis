@@ -1,0 +1,41 @@
+# Sorry Ransomware — network and negotiation IOCs (campaign-wide)
+# -----------------------------------------------------------------
+
+# === Negotiation channel ===
+# Tox is the only contact channel. The Tox ID is hardcoded in the binary
+# and is identical across every observed victim — strongest single IOC.
+TOX_ID	3D7889AEC00F2325E1A3FBC0ACA4E521670497F11E47FDE13EADE8FED3144B5EB56D6B198724
+
+# === Initial access ===
+CVE	CVE-2026-41940
+TYPE	cPanel/WHM authentication bypass via session-file CRLF injection
+CVSS	9.8
+PUBLIC_POC	https://github.com/ynsmroztas/cPanelSniper
+
+# === Web-log signatures (search compromised host's HTTP logs) ===
+# CRLF injection markers in cookies / POST bodies near login/session endpoints:
+PATTERN	%0d%0a
+PATTERN	%0D%0A
+PATTERN	literal \r\n in cookie values
+ENDPOINTS	/login/ /cpsess*/ /json-api/ /scripts/
+
+# === Outbound traffic ===
+# Tox bootstrap traffic from the affected web host is anomalous —
+# legitimate cPanel servers never speak Tox protocol. Look for UDP traffic
+# to public Tox bootstrap nodes from web user processes (nobody, apache, cpanel).
+
+# === Host paths to inspect ===
+PATH	/usr/local/cpanel/var/sessions/
+PATH	/var/cpanel/sessions/
+PATH	/usr/local/cpanel/logs/
+PATH	/usr/local/apache/logs/
+DROP	/tmp/	(common Go-built ELF drop dir)
+DROP	/var/tmp/
+DROP	/dev/shm/
+PERSIST	/etc/cron.*
+PERSIST	/var/spool/cron/
+PERSIST	/etc/systemd/system/*.service
+PERSIST	/etc/systemd/system/*.timer
+PERSIST	/usr/local/cpanel/hooks/
+KEYS	/root/.ssh/authorized_keys
+KEYS	/home/*/.ssh/authorized_keys
